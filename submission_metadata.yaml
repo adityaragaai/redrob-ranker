@@ -1,0 +1,55 @@
+team_name: "your-team-name-here"
+
+primary_contact:
+  name: "Full Name"
+  email: "primary@example.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Member 1"
+    email: "member1@example.com"
+    role: "ML Engineer"
+
+github_repo: "https://github.com/YOUR_USERNAME/redrob-ranker"
+sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+compute:
+  platform: "MacBook Pro M2"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "macOS"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Claude"
+
+ai_usage_summary: |
+  Used Claude for architecture discussion and code review.
+  All scoring logic, weights, and JD interpretation were designed by the team.
+  No candidate data was fed to any LLM.
+
+methodology_summary: |
+  Rule-based ranker with six weighted scoring components:
+  (1) Skill match — JD required skills scored by proficiency + duration of use;
+  (2) Career fit — title alignment, consulting-firm penalty, title-chaser penalty,
+      production-ML signal extraction from descriptions;
+  (3) Experience — Gaussian-like curve peaking at the JD's 5–9 year band;
+  (4) Location — India-city detection with relocation bonus;
+  (5) Education — institution tier weighting with field-of-study relevance bonus;
+  (6) Platform signals — open-to-work, response rate, notice period, GitHub score,
+      recency of activity.
+  Honeypot detection runs before scoring and drops impossible profiles entirely.
+  Runtime: ~30 seconds for 100K candidates on CPU. No external API calls.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

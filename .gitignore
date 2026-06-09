@@ -1,0 +1,19 @@
+# Submission outputs (generated, not source)
+submission.csv
+test_submission.csv
+*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
